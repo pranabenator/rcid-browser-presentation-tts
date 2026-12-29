@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1425">
+<title>RCID | IEEE TSE — 45-second pitch</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1425;--panel:#121f34;--ink:#edf3ff;--muted:#a8b8cd;--accent:#28c8dc;--line:#34465f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:12px 18px;border-bottom:1px solid #26364d}header strong{letter-spacing:.04em}header span{font-size:.82rem;color:var(--muted)}
+main{width:min( min(96vw,1500px), calc((100vh - 210px)*16/9));margin:18px auto 12px;flex:1;display:flex;align-items:center}
+.stage{width:100%;position:relative;background:#0b1425;box-shadow:0 14px 48px #0007;border:1px solid #26364d;overflow:hidden;aspect-ratio:16/9}
+.stage img{width:100%;height:100%;display:block;object-fit:contain}
+.controls{width:min(96vw,1100px);margin:0 auto 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:auto auto auto 1fr;gap:12px;align-items:center}
+button,select,input{font:inherit}button{border:1px solid #47617e;border-radius:8px;background:#1b2d47;color:var(--ink);padding:9px 13px;cursor:pointer}button.primary{background:#087f91;border-color:#28c8dc;font-weight:650}button:disabled{opacity:.4;cursor:not-allowed}select{max-width:100%;background:#0c1728;color:var(--ink);border:1px solid #47617e;border-radius:7px;padding:8px}label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.83rem}input[type=range]{width:100%;accent-color:var(--accent)}.settings{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:12px;align-items:center}.voice{min-width:0}.caption{width:min(96vw,1100px);margin:0 auto 14px;min-height:2.6em;text-align:center;color:#dce7f7;font-size:clamp(.9rem,1.5vw,1.08rem)}.status{font-size:.8rem;color:var(--muted);white-space:nowrap}.progress{height:3px;background:#1b2a40}.progress>div{height:100%;width:20%;background:var(--accent);transition:width .2s}
+@media(max-width:760px){main{width:96vw;margin:12px auto}.controls{grid-template-columns:repeat(3,1fr)}.settings{grid-column:1/-1;grid-template-columns:1fr 1fr}.voice{grid-column:1/-1}.status{grid-column:1/-1}.caption{padding:0 10px}}
+</style></head>
+<body>
+<header><strong>RCID <span>| IEEE TSE VIDEO PITCH</span></strong><span id="counter">Slide 1 of 5</span></header>
+<main><div class="stage"><img id="slide" src="slides/slide-1.png" alt="RCID presentation slide 1"></div></main>
+<div class="caption" id="caption" aria-live="polite">Press Play narration to begin.</div>
+<section class="controls" aria-label="Presentation and speech controls">
+<button id="prev" aria-label="Previous slide">◀ Back</button><button class="primary" id="play">▶ Play narration</button><button id="next" aria-label="Next slide">Next ▶</button>
+<div class="settings">
+<label class="voice">Voice <select id="voice"><option>Loading voices…</option></select></label>
+<label>Rate <input id="rate" type="range" min="0.65" max="1.35" step="0.05" value="1"><output id="rateOut">1.00×</output></label>
+<label>Pitch <input id="pitch" type="range" min="0.7" max="1.3" step="0.05" value="1"><output id="pitchOut">1.00</output></label>
+<label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="1"><output id="volumeOut">100%</output></label>
+</div><div class="status" id="status">Ready · Browser speech synthesis</div>
+</section>
+<div class="progress"><div id="bar"></div></div>
+<script>
+const slides=[
+{image:'slides/slide-1.png',text:"Today's autonomous computational entities often possess complementary capabilities but operate under independent authorities, policies, and resource constraints."},
+{image:'slides/slide-2.png',text:'How can they cooperate without surrendering local control?'},
+{image:'slides/slide-3.png',text:'RCID proposes a registry-independent cognitive architecture in which Computer Cognitive Interfaces negotiate evolving capabilities and establish directional compatibility.'},
+{image:'slides/slide-4.png',text:'Mutually accepted configurations can form temporary, objective-bound Synergistic Capability Molecules, while each participant retains its own authority, resources, and execution rights.'},
+{image:'slides/slide-5.png',text:'Its central formal contribution is certificate-relative dependency-impact invalidation: changes invalidate affected commitments while allowing demonstrably disjoint commitments to remain intact. RCID makes cooperation a continuing architectural condition—not merely a one-time integration decision.'}
+];
+let index=0,playing=false,utterance=null,voices=[];
+const $=id=>document.getElementById(id);
+function update(){ $('slide').src=slides[index].image;$('slide').alt=`RCID presentation slide ${index+1}`;$('counter').textContent=`Slide ${index+1} of ${slides.length}`;$('bar').style.width=((index+1)/slides.length*100)+'%';$('prev').disabled=index===0;$('next').disabled=index===slides.length-1; }
+function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('voice');const old=sel.value;sel.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${v.name} — ${v.lang}${v.default?' (default)':''}`;sel.appendChild(o)});if(voices.length){const match=voices.findIndex(v=>v.name===old);sel.value=String(match>=0?match:Math.max(0,voices.findIndex(v=>v.default)))}else{sel.innerHTML='<option value="">No browser voices reported</option>'}}
+function stop(){speechSynthesis.cancel();playing=false;utterance=null;$('play').textContent='▶ Play narration';}
+function speakCurrent(){if(!('speechSynthesis'in window)){ $('status').textContent='Speech synthesis is not supported in this browser.';return;}speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(slides[index].text);const v=voices[Number($('voice').value)];if(v)utterance.voice=v;utterance.rate=Number($('rate').value);utterance.pitch=Number($('pitch').value);utterance.volume=Number($('volume').value);utterance.onstart=()=>{$('caption').textContent=slides[index].text;$('status').textContent='Narrating slide '+(index+1)};utterance.onend=()=>{if(!playing)return;if(index<slides.length-1){index++;update();setTimeout(speakCurrent,450)}else{playing=false;$('play').textContent='▶ Play narration';$('status').textContent='Narration complete';$('caption').textContent='End of RCID presentation.'}};utterance.onerror=e=>{$('status').textContent='Speech error: '+e.error;playing=false;$('play').textContent='▶ Play narration'};speechSynthesis.speak(utterance);}
+$('play').addEventListener('click',()=>{if(playing){stop();$('status').textContent='Narration paused/stopped';return;}playing=true;$('play').textContent='Ⅱ Stop narration';speakCurrent()});
+$('prev').addEventListener('click',()=>{stop();index=Math.max(0,index-1);update();$('caption').textContent=slides[index].text;$('status').textContent='Manual navigation'});
+$('next').addEventListener('click',()=>{stop();index=Math.min(slides.length-1,index+1);update();$('caption').textContent=slides[index].text;$('status').textContent='Manual navigation'});
+$('rate').addEventListener('input',e=>$('rateOut').textContent=Number(e.target.value).toFixed(2)+'×');$('pitch').addEventListener('input',e=>$('pitchOut').textContent=Number(e.target.value).toFixed(2));$('volume').addEventListener('input',e=>$('volumeOut').textContent=Math.round(Number(e.target.value)*100)+'%');
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}else{$('status').textContent='Use a browser that supports Web Speech API.'}
+update();
+</script></body></html>
