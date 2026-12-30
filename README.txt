@@ -1,4 +1,4 @@
-RCID IEEE TSE — browser presentation with TTS
+RCID — Architectural Overview and Research Demonstration
 
 CONTENTS
 - index.html: the presentation player and browser-based TTS controls
