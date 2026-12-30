@@ -1,52 +1,206 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1425">
-<title>RCID | IEEE TSE — 45-second pitch</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091525">
+<meta name="description" content="An architectural introduction to Reconfigurable Cognitive Interface Dynamics (RCID).">
+<title>RCID — Architectural Pitch</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1425;--panel:#121f34;--ink:#edf3ff;--muted:#a8b8cd;--accent:#28c8dc;--line:#34465f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:12px 18px;border-bottom:1px solid #26364d}header strong{letter-spacing:.04em}header span{font-size:.82rem;color:var(--muted)}
-main{width:min( min(96vw,1500px), calc((100vh - 210px)*16/9));margin:18px auto 12px;flex:1;display:flex;align-items:center}
-.stage{width:100%;position:relative;background:#0b1425;box-shadow:0 14px 48px #0007;border:1px solid #26364d;overflow:hidden;aspect-ratio:16/9}
-.stage img{width:100%;height:100%;display:block;object-fit:contain}
-.controls{width:min(96vw,1100px);margin:0 auto 18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:auto auto auto 1fr;gap:12px;align-items:center}
-button,select,input{font:inherit}button{border:1px solid #47617e;border-radius:8px;background:#1b2d47;color:var(--ink);padding:9px 13px;cursor:pointer}button.primary{background:#087f91;border-color:#28c8dc;font-weight:650}button:disabled{opacity:.4;cursor:not-allowed}select{max-width:100%;background:#0c1728;color:var(--ink);border:1px solid #47617e;border-radius:7px;padding:8px}label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.83rem}input[type=range]{width:100%;accent-color:var(--accent)}.settings{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:12px;align-items:center}.voice{min-width:0}.caption{width:min(96vw,1100px);margin:0 auto 14px;min-height:2.6em;text-align:center;color:#dce7f7;font-size:clamp(.9rem,1.5vw,1.08rem)}.status{font-size:.8rem;color:var(--muted);white-space:nowrap}.progress{height:3px;background:#1b2a40}.progress>div{height:100%;width:20%;background:var(--accent);transition:width .2s}
-@media(max-width:760px){main{width:96vw;margin:12px auto}.controls{grid-template-columns:repeat(3,1fr)}.settings{grid-column:1/-1;grid-template-columns:1fr 1fr}.voice{grid-column:1/-1}.status{grid-column:1/-1}.caption{padding:0 10px}}
-</style></head>
+:root{color-scheme:dark;--bg:#091525;--panel:#101f34;--panel2:#142640;--ink:#f1f6ff;--muted:#aabbd0;--cyan:#42d3e5;--amber:#ffbd59;--green:#6ed6ad;--red:#ff7884;--line:#344b68}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+header{width:min(96vw,1500px);margin:0 auto;padding:13px 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #263a55}
+.brand{font-weight:800;letter-spacing:.09em;font-size:.88rem}.brand span{color:var(--cyan);font-weight:650}
+.meta{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+main{width:min(96vw,1500px);margin:16px auto 10px;flex:1;display:flex;align-items:center}
+.stage{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #263a55;border-radius:15px;background:var(--bg);box-shadow:0 22px 70px #0005}
+.slide{position:absolute;inset:0;padding:4.2% 5.1%;display:none;flex-direction:column;gap:0}
+.slide.active{display:flex}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.11em;text-transform:uppercase;font-size:clamp(10px,1.15vw,16px)}
+h1{font-size:clamp(25px,3.15vw,47px);line-height:1.12;letter-spacing:-.025em;margin:2.4% 0 1.2%;max-width:1150px}
+.sub{font-size:clamp(13px,1.55vw,22px);color:var(--muted);line-height:1.4;max-width:1100px}
+.diagram{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:1.2% 0}
+.diagram svg{width:100%;height:100%;max-height:100%;overflow:visible}
+.takeaway{font-size:clamp(14px,1.65vw,24px);font-weight:750;text-align:center;margin:0 0 1.3%;line-height:1.25}
+.footerline{border-top:1px solid #2c405c;padding-top:1.1%;font-size:clamp(11px,1.25vw,17px);color:#dce7f6;line-height:1.35}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;width:100%;align-items:center}
+.entity{border:1.5px solid var(--cyan);background:var(--panel2);border-radius:15px;padding:7% 5%;text-align:center;box-shadow:0 10px 25px #0002}
+.entity:nth-child(2){border-color:var(--amber)}.entity:nth-child(3){border-color:var(--green)}
+.entity b{display:block;font-size:clamp(16px,2vw,28px);margin-bottom:5px}.entity span{font-size:clamp(10px,1.2vw,16px);color:var(--muted)}
+.authority{margin-top:8px;border:1px solid #465d7a;border-radius:9px;padding:3.5%;text-align:center;color:var(--muted);font-size:clamp(10px,1.15vw,15px);font-weight:700;letter-spacing:.04em}
+.archgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2%;width:100%}
+.archcard{background:var(--panel);border:1.5px solid var(--line);border-radius:13px;padding:4%;text-align:center}
+.archcard:nth-child(1){border-color:var(--cyan)}.archcard:nth-child(2){border-color:var(--amber)}.archcard:nth-child(3){border-color:var(--green)}
+.archcard b{font-size:clamp(16px,1.9vw,26px);display:block;margin-bottom:6px}.archcard small{color:var(--muted);font-size:clamp(10px,1.1vw,15px)}
+.pills{display:flex;justify-content:center;gap:1.2%;flex-wrap:wrap;margin-top:2%}
+.pill{border:1px solid #49617e;background:#12243b;padding:1.2% 2%;border-radius:999px;font-size:clamp(10px,1.1vw,15px);color:#dce9fa}
+.flow{display:flex;align-items:center;justify-content:center;gap:1%;width:100%}
+.flowbox{background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:2.1% 1.4%;min-width:15%;text-align:center}
+.flowbox b{display:block;font-size:clamp(13px,1.5vw,21px)}.flowbox small{color:var(--muted);font-size:clamp(9px,1vw,14px)}
+.arrow{color:var(--cyan);font-size:clamp(18px,2.2vw,30px)}
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:3%;width:100%;align-items:center}
+.impactbox{padding:3.4%;border-radius:12px;text-align:center;font-weight:800;font-size:clamp(12px,1.4vw,19px)}
+.impactbox.bad{border:1.5px solid var(--red);background:#321e2a}.impactbox.good{border:1.5px solid var(--green);background:#12302d}
+.qualifier{text-align:center;color:var(--muted);font-size:clamp(10px,1.15vw,15px);margin-top:1.2%}
+.closing{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1;gap:4%}
+.closing h1{max-width:1000px;font-size:clamp(30px,4.2vw,60px)}
+.closing .thesis{color:var(--amber);font-size:clamp(16px,2vw,28px);font-weight:750}
+.closing .authors{width:min(80%,850px);padding:2.4%;border:1px solid #465d7a;border-radius:13px;background:var(--panel);font-size:clamp(14px,1.55vw,22px);font-weight:750}
+.controls{width:min(96vw,1100px);margin:0 auto 12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:auto auto auto 1fr;gap:10px;align-items:center}
+button,select,input{font:inherit}button{border:1px solid #49617e;border-radius:8px;background:#1a304c;color:var(--ink);padding:8px 12px;cursor:pointer}button.primary{background:#087f91;border-color:var(--cyan);font-weight:750}button:disabled{opacity:.35;cursor:not-allowed}
+.settings{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:10px;align-items:center}.settings label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.78rem;min-width:0}.settings select{min-width:0;width:100%;background:#0b192b;color:var(--ink);border:1px solid #49617e;border-radius:6px;padding:6px}.settings input{width:70px;accent-color:var(--cyan)}
+.caption{width:min(96vw,1100px);min-height:2.2em;margin:0 auto 10px;text-align:center;color:#dce7f7;font-size:clamp(.85rem,1.25vw,1rem)}
+.status{grid-column:1/-1;color:var(--muted);font-size:.75rem}
+.progress{height:3px;background:#1b2b42}.progress>div{height:100%;width:20%;background:var(--cyan);transition:width .2s}
+@media(max-width:760px){header{padding:10px 2px}.stage{border-radius:8px}.slide{padding:4% 4.5%}.controls{grid-template-columns:repeat(3,1fr)}.settings{grid-column:1/-1;grid-template-columns:1fr 1fr}.settings label:first-child{grid-column:1/-1}.settings input{width:55px}.status{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
 <body>
-<header><strong>RCID <span>| IEEE TSE VIDEO PITCH</span></strong><span id="counter">Slide 1 of 5</span></header>
-<main><div class="stage"><img id="slide" src="slides/slide-1.png" alt="RCID presentation slide 1"></div></main>
-<div class="caption" id="caption" aria-live="polite">Press Play narration to begin.</div>
+<header><div class="brand">RCID <span>｜ ARCHITECTURAL PITCH</span></div><div class="meta" id="counter">Slide 1 of 5</div></header>
+<main><div class="stage" aria-label="RCID five-slide presentation">
+<section class="slide active" data-title="The problem" data-narration="Autonomous computational entities increasingly have complementary capabilities, but they operate under independent authorities, policies, and resource constraints. The challenge is to enable cooperation without requiring any participant to surrender local control.">
+<div class="kicker">The problem · 0–8 seconds</div>
+<h1>Complementary capabilities.<br>Independent authority.</h1>
+<div class="sub">Cooperation across boundaries—without surrendering local control.</div>
+<div class="diagram">
+<div class="grid3">
+<div><div class="entity"><b>ENTITY A</b><span>capability · policy · ledger</span></div><div class="authority">LOCAL AUTHORITY</div></div>
+<div><div class="entity"><b>ENTITY B</b><span>capability · policy · ledger</span></div><div class="authority">LOCAL AUTHORITY</div></div>
+<div><div class="entity"><b>ENTITY C</b><span>capability · policy · ledger</span></div><div class="authority">LOCAL AUTHORITY</div></div>
+</div></div>
+<div class="takeaway">No participant should have to hand over its sovereignty to cooperate.</div>
+<div class="footerline">How can independently governed computational entities compose capabilities while retaining local authority?</div>
+</section>
+
+<section class="slide" data-title="The architecture" data-narration="RCID proposes a registry-independent cognitive architecture. Each Computer Cognitive Interface maintains an evolving, participant-local capability space. Directional input and output compatibility is evaluated in context, and mutually accepted configurations form a negotiated capability space. Registries may assist discovery, but do not become mandatory authorities.">
+<div class="kicker">The architecture · 8–19 seconds</div>
+<h1>A cognitive interface negotiates capability.</h1>
+<div class="sub">Participant-local capability spaces; directional, context-sensitive compatibility.</div>
+<div class="diagram">
+<div style="width:100%">
+<div class="flow">
+<div class="flowbox" style="border-color:var(--cyan)"><b>CCI A</b><small>local cognitive interface</small></div><div class="arrow">⇄</div>
+<div class="flowbox" style="border-color:var(--amber)"><b>CCI B</b><small>local cognitive interface</small></div><div class="arrow">⇄</div>
+<div class="flowbox" style="border-color:var(--green)"><b>CCI C</b><small>local cognitive interface</small></div>
+</div>
+<div class="archgrid" style="margin-top:5%">
+<div class="archcard"><b>INCSᵢ</b><small>participant-local<br>capability space</small></div>
+<div class="archcard"><b>I/O complementarity</b><small>structural · semantic · operational</small></div>
+<div class="archcard"><b>NCS</b><small>mutually accepted<br>configurations</small></div>
+</div>
+</div></div>
+<div class="takeaway">Registries may assist discovery; they do not become mandatory authorities.</div>
+<div class="footerline">Capability composition is negotiated across participant boundaries—not imposed by a central registry.</div>
+</section>
+
+<section class="slide" data-title="Temporary cooperation" data-narration="A mutually accepted configuration may form an objective-bound Synergistic Capability Molecule, or SCM. Its configuration digest, scoped grants, and resource reservations bind the arrangement. Each participant retains its own authority, ledger, and execution rights. Cooperation is an accepted arrangement, not a merger of administrative domains.">
+<div class="kicker">The central mechanism · 19–31 seconds</div>
+<h1>Temporary cooperation. Local sovereignty retained.</h1>
+<div class="sub">A mutually accepted configuration may form an objective-bound Synergistic Capability Molecule.</div>
+<div class="diagram">
+<svg viewBox="0 0 1000 350" role="img" aria-label="Three participant cognitive interfaces inside an SCM boundary, with local authority retained">
+<rect x="45" y="20" width="910" height="300" rx="35" fill="#10223a" stroke="#42d3e5" stroke-width="2"/>
+<text x="500" y="62" fill="#f1f6ff" font-size="25" font-weight="800" text-anchor="middle">SYNERGISTIC CAPABILITY MOLECULE · SCM</text>
+<g font-family="system-ui" text-anchor="middle">
+<rect x="105" y="105" width="210" height="95" rx="15" fill="#172a45" stroke="#42d3e5" stroke-width="2"/><text x="210" y="145" fill="#f1f6ff" font-size="25" font-weight="750">CCI A</text><text x="210" y="175" fill="#aabbd0" font-size="14">acceptance · local policy</text>
+<rect x="395" y="105" width="210" height="95" rx="15" fill="#172a45" stroke="#ffbd59" stroke-width="2"/><text x="500" y="145" fill="#f1f6ff" font-size="25" font-weight="750">CCI B</text><text x="500" y="175" fill="#aabbd0" font-size="14">acceptance · local policy</text>
+<rect x="685" y="105" width="210" height="95" rx="15" fill="#172a45" stroke="#6ed6ad" stroke-width="2"/><text x="790" y="145" fill="#f1f6ff" font-size="25" font-weight="750">CCI C</text><text x="790" y="175" fill="#aabbd0" font-size="14">acceptance · local policy</text>
+<path d="M315 153 H395 M605 153 H685" stroke="#718ba8" stroke-width="2"/>
+<text x="500" y="250" fill="#42d3e5" font-size="19" font-weight="750">configuration digest · scoped grants · resource reservations</text>
+<text x="500" y="282" fill="#aabbd0" font-size="16">Each participant retains its own authority, ledger, and execution rights.</text>
+</g></svg>
+</div>
+<div class="takeaway">Cooperation is an accepted arrangement—not a merger of administrative domains.</div>
+<div class="footerline">The SCM is temporary, objective-bound, and conditioned on participant acceptance and local execution authority.</div>
+</section>
+
+<section class="slide" data-title="Dependency-impact invalidation" data-narration="RCID's formal contribution includes certificate-relative dependency-impact invalidation. When a dependency changes, the affected commitment closure is invalidated; commitments certified as disjoint may remain intact. Soundness and completeness are relative to the supplied dependency certificate. This is not a claim that the certificate itself is necessarily complete or current.">
+<div class="kicker">The formal contribution · 31–40 seconds</div>
+<h1>Change should invalidate what it affects—not everything.</h1>
+<div class="sub">Certificate-relative dependency-impact invalidation.</div>
+<div class="diagram">
+<svg viewBox="0 0 1000 330" role="img" aria-label="Dependency graph showing affected red nodes and disjoint green nodes">
+<g stroke="#7890ad" stroke-width="2" fill="none"><path d="M130 145 L330 75 L520 75 L710 145"/><path d="M130 145 L330 235 L520 235"/></g>
+<g font-family="system-ui" text-anchor="middle">
+<g fill="#2c1e2c" stroke="#ff7884" stroke-width="2"><rect x="65" y="110" width="130" height="70" rx="12"/><rect x="265" y="40" width="130" height="70" rx="12"/><rect x="455" y="40" width="130" height="70" rx="12"/><rect x="645" y="110" width="130" height="70" rx="12"/></g>
+<g fill="#13332e" stroke="#6ed6ad" stroke-width="2"><rect x="265" y="200" width="130" height="70" rx="12"/><rect x="455" y="200" width="130" height="70" rx="12"/></g>
+<g fill="#f1f6ff" font-size="23" font-weight="750"><text x="130" y="154">SEED</text><text x="330" y="84">B</text><text x="520" y="84">D</text><text x="710" y="154">F</text><text x="330" y="244">C</text><text x="520" y="244">E</text></g>
+<g fill="#aabbd0" font-size="13"><text x="330" y="124">affected</text><text x="520" y="124">affected</text><text x="710" y="194">affected</text><text x="330" y="286">disjoint</text><text x="520" y="286">disjoint</text></g>
+</g></svg>
+<div class="impact">
+<div class="impactbox bad">IMPACT CLOSURE → INVALIDATE</div>
+<div class="impactbox good">DISJOINT DEPENDENCIES → PRESERVE</div>
+</div>
+<div class="qualifier">Soundness and completeness are relative to the supplied dependency certificate.</div>
+</div>
+<div class="takeaway">Invalidate affected commitments while preserving demonstrably disjoint ones.</div>
+<div class="footerline">The certificate does not, by itself, prove that the supplied dependency graph is complete, fresh, or provenance-correct.</div>
+</section>
+
+<section class="slide" data-title="The proposition" data-narration="RCID treats cooperation as a continuing architectural condition, not merely a one-time integration decision. It combines evolving participant-local capabilities, negotiated compatibility, temporary objective-bound cooperation, and selective invalidation when dependencies change. The formal model and demonstrator are distinct from a production distributed implementation and remain subject to the stated verification and evaluation limitations.">
+<div class="kicker">The proposition · 40–45 seconds</div>
+<div class="closing">
+<h1>Cooperation as a continuing<br>architectural condition.</h1>
+<div class="thesis">Not merely a one-time integration decision.</div>
+<div class="authors">Pranab Kumar Das &nbsp;·&nbsp; Abhinav Das</div>
+<div class="sub" style="text-align:center">Reconfigurable Cognitive Interface Dynamics<br>Registry-independent cognitive architecture</div>
+</div>
+<div class="footerline">A research architecture and formal model—not a claim of completed production deployment or empirical validation.</div>
+</section>
+</div></main>
+<div class="caption" id="caption" aria-live="polite">Select Play narration to begin.</div>
 <section class="controls" aria-label="Presentation and speech controls">
-<button id="prev" aria-label="Previous slide">◀ Back</button><button class="primary" id="play">▶ Play narration</button><button id="next" aria-label="Next slide">Next ▶</button>
+<button id="prev" aria-label="Previous slide">◀ Back</button>
+<button id="play" class="primary">▶ Play narration</button>
+<button id="next" aria-label="Next slide">Next ▶</button>
 <div class="settings">
-<label class="voice">Voice <select id="voice"><option>Loading voices…</option></select></label>
-<label>Rate <input id="rate" type="range" min="0.65" max="1.35" step="0.05" value="1"><output id="rateOut">1.00×</output></label>
-<label>Pitch <input id="pitch" type="range" min="0.7" max="1.3" step="0.05" value="1"><output id="pitchOut">1.00</output></label>
-<label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="1"><output id="volumeOut">100%</output></label>
+<label>Voice <select id="voice"><option>Loading browser voices…</option></select></label>
+<label>Rate <input id="rate" type="range" min=".7" max="1.3" step=".05" value="1"><output id="rateOut">1.00×</output></label>
+<label>Pitch <input id="pitch" type="range" min=".8" max="1.2" step=".05" value="1"><output id="pitchOut">1.00</output></label>
+<label>Volume <input id="volume" type="range" min="0" max="1" step=".05" value="1"><output id="volumeOut">100%</output></label>
 </div><div class="status" id="status">Ready · Browser speech synthesis</div>
 </section>
 <div class="progress"><div id="bar"></div></div>
 <script>
-const slides=[
-{image:'slides/slide-1.png',text:"Today's autonomous computational entities often possess complementary capabilities but operate under independent authorities, policies, and resource constraints."},
-{image:'slides/slide-2.png',text:'How can they cooperate without surrendering local control?'},
-{image:'slides/slide-3.png',text:'RCID proposes a registry-independent cognitive architecture in which Computer Cognitive Interfaces negotiate evolving capabilities and establish directional compatibility.'},
-{image:'slides/slide-4.png',text:'Mutually accepted configurations can form temporary, objective-bound Synergistic Capability Molecules, while each participant retains its own authority, resources, and execution rights.'},
-{image:'slides/slide-5.png',text:'Its central formal contribution is certificate-relative dependency-impact invalidation: changes invalidate affected commitments while allowing demonstrably disjoint commitments to remain intact. RCID makes cooperation a continuing architectural condition—not merely a one-time integration decision.'}
-];
-let index=0,playing=false,utterance=null,voices=[];
+const slides=[...document.querySelectorAll('.slide')];
+let index=0,playing=false,voices=[];
 const $=id=>document.getElementById(id);
-function update(){ $('slide').src=slides[index].image;$('slide').alt=`RCID presentation slide ${index+1}`;$('counter').textContent=`Slide ${index+1} of ${slides.length}`;$('bar').style.width=((index+1)/slides.length*100)+'%';$('prev').disabled=index===0;$('next').disabled=index===slides.length-1; }
-function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('voice');const old=sel.value;sel.innerHTML='';voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${v.name} — ${v.lang}${v.default?' (default)':''}`;sel.appendChild(o)});if(voices.length){const match=voices.findIndex(v=>v.name===old);sel.value=String(match>=0?match:Math.max(0,voices.findIndex(v=>v.default)))}else{sel.innerHTML='<option value="">No browser voices reported</option>'}}
-function stop(){speechSynthesis.cancel();playing=false;utterance=null;$('play').textContent='▶ Play narration';}
-function speakCurrent(){if(!('speechSynthesis'in window)){ $('status').textContent='Speech synthesis is not supported in this browser.';return;}speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(slides[index].text);const v=voices[Number($('voice').value)];if(v)utterance.voice=v;utterance.rate=Number($('rate').value);utterance.pitch=Number($('pitch').value);utterance.volume=Number($('volume').value);utterance.onstart=()=>{$('caption').textContent=slides[index].text;$('status').textContent='Narrating slide '+(index+1)};utterance.onend=()=>{if(!playing)return;if(index<slides.length-1){index++;update();setTimeout(speakCurrent,450)}else{playing=false;$('play').textContent='▶ Play narration';$('status').textContent='Narration complete';$('caption').textContent='End of RCID presentation.'}};utterance.onerror=e=>{$('status').textContent='Speech error: '+e.error;playing=false;$('play').textContent='▶ Play narration'};speechSynthesis.speak(utterance);}
-$('play').addEventListener('click',()=>{if(playing){stop();$('status').textContent='Narration paused/stopped';return;}playing=true;$('play').textContent='Ⅱ Stop narration';speakCurrent()});
-$('prev').addEventListener('click',()=>{stop();index=Math.max(0,index-1);update();$('caption').textContent=slides[index].text;$('status').textContent='Manual navigation'});
-$('next').addEventListener('click',()=>{stop();index=Math.min(slides.length-1,index+1);update();$('caption').textContent=slides[index].text;$('status').textContent='Manual navigation'});
-$('rate').addEventListener('input',e=>$('rateOut').textContent=Number(e.target.value).toFixed(2)+'×');$('pitch').addEventListener('input',e=>$('pitchOut').textContent=Number(e.target.value).toFixed(2));$('volume').addEventListener('input',e=>$('volumeOut').textContent=Math.round(Number(e.target.value)*100)+'%');
-if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}else{$('status').textContent='Use a browser that supports Web Speech API.'}
+function update(){
+ slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+ $('counter').textContent=`Slide ${index+1} of ${slides.length} · ${slides[index].dataset.title}`;
+ $('bar').style.width=((index+1)/slides.length*100)+'%';
+ $('prev').disabled=index===0;$('next').disabled=index===slides.length-1;
+ $('caption').textContent=slides[index].dataset.narration;
+}
+function stop(){if('speechSynthesis'in window)speechSynthesis.cancel();playing=false;$('play').textContent='▶ Play narration'}
+function loadVoices(){
+ if(!('speechSynthesis'in window))return;
+ voices=speechSynthesis.getVoices();const sel=$('voice'),old=sel.value;sel.innerHTML='';
+ voices.forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${v.name} — ${v.lang}${v.default?' (default)':''}`;sel.appendChild(o)});
+ if(!voices.length)sel.innerHTML='<option value="">No browser voices reported</option>';
+ else{const match=voices.findIndex(v=>v.name===old);sel.value=String(match>=0?match:Math.max(0,voices.findIndex(v=>v.default)))}
+}
+function speakAtCurrent(){
+ if(!('speechSynthesis'in window)){$('status').textContent='Speech synthesis is not supported by this browser.';playing=false;return}
+ const utterance=new SpeechSynthesisUtterance(slides[index].dataset.narration);
+ const v=voices[Number($('voice').value)];if(v)utterance.voice=v;
+ utterance.rate=Number($('rate').value);utterance.pitch=Number($('pitch').value);utterance.volume=Number($('volume').value);
+ utterance.onstart=()=>{$('status').textContent=`Narrating slide ${index+1}`};
+ utterance.onend=()=>{if(!playing)return;if(index<slides.length-1){index++;update();setTimeout(()=>{if(playing)speakAtCurrent()},300)}else{playing=false;$('play').textContent='▶ Play narration';$('status').textContent='Narration complete'}};
+ utterance.onerror=e=>{playing=false;$('play').textContent='▶ Play narration';$('status').textContent=`Speech error: ${e.error}`};
+ speechSynthesis.speak(utterance);
+}
+$('play').addEventListener('click',()=>{if(playing){stop();$('status').textContent='Narration stopped';return}playing=true;$('play').textContent='Ⅱ Stop narration';speakAtCurrent()});
+$('prev').addEventListener('click',()=>{stop();index=Math.max(0,index-1);update();$('status').textContent='Manual navigation'});
+$('next').addEventListener('click',()=>{stop();index=Math.min(slides.length-1,index+1);update();$('status').textContent='Manual navigation'});
+$('rate').addEventListener('input',e=>$('rateOut').textContent=Number(e.target.value).toFixed(2)+'×');
+$('pitch').addEventListener('input',e=>$('pitchOut').textContent=Number(e.target.value).toFixed(2));
+$('volume').addEventListener('input',e=>$('volumeOut').textContent=Math.round(Number(e.target.value)*100)+'%');
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else{$('status').textContent='Use a browser that supports the Web Speech API.'}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,button'))return;if(e.key==='ArrowRight'){$('next').click()}else if(e.key==='ArrowLeft'){$('prev').click()}else if(e.key===' '){e.preventDefault();$('play').click()}});
 update();
-</script></body></html>
+</script>
+</body></html>
